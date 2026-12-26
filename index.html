@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Muse × MakeMyTrip — plan and book a Goa weekend under ₹25,000 in one chat. Working MVP with mocked AI and mock data.">
+  <title>Muse × MakeMyTrip — Goa weekend in one chat</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Icon sprite -->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3v2a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V5"/><path d="M16 14h4"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-plane" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2Z"/></symbol>
+    <symbol id="i-bed" viewBox="0 0 24 24"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.7 8.9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1 1 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  </svg>
+
+  <div class="page">
+    <header class="topbar">
+      <div class="brand" aria-label="Muse × MakeMyTrip">
+        <span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#i-spark"></use></svg></span>
+        <span class="brand-name">Muse</span>
+        <span class="brand-x">×</span>
+        <span class="brand-partner">MakeMyTrip</span>
+      </div>
+      <div class="topbar-right">
+        <span class="demo-pill"><span class="dot"></span> Demo · mock data</span>
+        <button class="btn-quiet" id="resetBtn" type="button">Start over</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="chat-panel" aria-label="Chat with Muse">
+        <div class="chat-scroll" id="chatScroll">
+          <section class="welcome" id="welcome">
+            <span class="eyebrow"><svg class="icon"><use href="#i-spark"></use></svg> Goa weekend · one chat</span>
+            <h1>Your Goa weekend,<br><span class="accent">booked in one chat.</span></h1>
+            <p class="lede">Tell Muse your dates, who's going and your total budget. It reads the details back, shows one MakeMyTrip travel + stay package with taxes included, and books only after you say yes.</p>
+
+            <div class="starter-block">
+              <span class="starter-label">Try a request</span>
+              <div class="chips" id="starterChips">
+                <button type="button" class="chip" data-prompt="Goa weekend for 2, Fri–Sun next week, beach stay, under ₹25,000">
+                  <span class="chip-top">Weekend for 2</span>
+                  <span class="chip-sub">under ₹25,000 · beach stay</span>
+                </button>
+                <button type="button" class="chip" data-prompt="Goa weekend next weekend for a few of us, under ₹25,000">
+                  <span class="chip-top">“Next weekend”</span>
+                  <span class="chip-sub">a few of us · under ₹25,000</span>
+                </button>
+                <button type="button" class="chip" data-prompt="Goa weekend for 2, Fri–Sun next week, beach stay, under ₹10,000">
+                  <span class="chip-top">Tight budget</span>
+                  <span class="chip-sub">for 2 · under ₹10,000</span>
+                </button>
+                <button type="button" class="chip" data-prompt="Goa weekend for 3, Fri–Sun next week, beach stay, under ₹25,000">
+                  <span class="chip-top">Weekend for 3</span>
+                  <span class="chip-sub">under ₹25,000 · then edit</span>
+                </button>
+              </div>
+            </div>
+
+            <ol class="how-row" aria-label="How it works">
+              <li>
+                <span class="how-n">1</span>
+                <div><strong>Say the trip</strong><small>dates, travellers, budget in plain words</small></div>
+              </li>
+              <li>
+                <span class="how-n">2</span>
+                <div><strong>Review one package</strong><small>travel + stay, taxes included</small></div>
+              </li>
+              <li>
+                <span class="how-n">3</span>
+                <div><strong>Say yes &amp; pay</strong><small>explicit yes, then booked on MakeMyTrip</small></div>
+              </li>
+            </ol>
+          </section>
+
+          <div class="thread" id="thread" aria-live="polite"></div>
+        </div>
+
+        <form class="composer" id="composer" autocomplete="off">
+          <label class="sr-only" for="msgInput">Describe your Goa weekend</label>
+          <textarea id="msgInput" rows="1" maxlength="400" placeholder="e.g. Goa weekend for 2, Fri–Sun next week, beach stay, under ₹25,000"></textarea>
+          <button class="send-btn" id="sendBtn" type="submit" aria-label="Send message">
+            <svg class="icon"><use href="#i-send"></use></svg>
+          </button>
+        </form>
+      </section>
+
+      <aside class="sidebar" aria-label="Trip summary and guardrails">
+        <section class="side-card summary-card">
+          <div class="side-head">
+            <h2>Trip so far</h2>
+            <span class="status-pill" id="statusPill" data-tone="idle">New request</span>
+          </div>
+          <dl class="summary-list">
+            <div class="summary-row">
+              <dt><svg class="icon"><use href="#i-calendar"></use></svg> Dates</dt>
+              <dd id="sumDates">—</dd>
+            </div>
+            <div class="summary-row">
+              <dt><svg class="icon"><use href="#i-users"></use></svg> Travellers</dt>
+              <dd id="sumTravellers">—</dd>
+            </div>
+            <div class="summary-row">
+              <dt><svg class="icon"><use href="#i-wallet"></use></svg> Budget</dt>
+              <dd id="sumBudget">—</dd>
+            </div>
+            <div class="summary-row">
+              <dt><svg class="icon"><use href="#i-pin"></use></svg> From</dt>
+              <dd id="sumOrigin">—</dd>
+            </div>
+            <div class="summary-row">
+              <dt><svg class="icon"><use href="#i-bed"></use></svg> Stay</dt>
+              <dd id="sumStay">—</dd>
+            </div>
+          </dl>
+          <p class="summary-note" id="summaryNote">Muse only books after your explicit yes.</p>
+        </section>
+
+        <section class="side-card guardrails-card">
+          <h2>How Muse behaves</h2>
+          <ul class="guardrail-list">
+            <li><svg class="icon"><use href="#i-shield"></use></svg><span>Books only after an explicit <strong>“yes”</strong> — silence, “ok” or “sounds good” does not count.</span></li>
+            <li><svg class="icon"><use href="#i-shield"></use></svg><span>Never crosses your budget without showing the new total and asking again.</span></li>
+            <li><svg class="icon"><use href="#i-shield"></use></svg><span>Never guesses dates or traveller count — asks one clear question instead.</span></li>
+            <li><svg class="icon"><use href="#i-shield"></use></svg><span>Saves nothing between chats unless you say yes; a “no” is final.</span></li>
+          </ul>
+        </section>
+
+        <details class="side-card demo-card" id="demoControls" open>
+          <summary>
+            <span>Demo controls</span>
+            <span class="summary-hint">test the broken cases</span>
+          </summary>
+          <p class="demo-hint">Each switch fires once at payment, then turns itself off. Use it to demo test case 5.</p>
+          <label class="check-row">
+            <input type="checkbox" id="flagPriceJump">
+            <span><strong>Price jumps at payment</strong><small>new total crosses the ₹25,000 budget → asks for a fresh yes</small></span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" id="flagBookingFail">
+            <span><strong>MakeMyTrip booking call fails</strong><small>no booking ID, says “not booked yet”, offers retry</small></span>
+          </label>
+        </details>
+      </aside>
+    </main>
+
+    <footer class="page-foot">
+      <span>Muse × MakeMyTrip · illustrative class prototype</span>
+      <span>Mock AI + mock inventory · no real payment or booking</span>
+    </footer>
+  </div>
+
+  <div class="modal-root" id="modalRoot" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
